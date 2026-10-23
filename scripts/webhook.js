@@ -734,7 +734,7 @@ async function buildGalleryWorklist() {
       w.firstDance = await songInfo(raw);
       // Jeff's own copy wins: its length is the truth for the photo count; Apple Music is the fallback.
       if (w.firstDance.status === 'tbc') continue;
-      const local = await music.findLocalCached({ raw, artist: w.firstDance.artist, title: w.firstDance.title });
+      const local = await music.findLocalCached({ raw, artist: w.firstDance.artist, title: w.firstDance.title, penalty: w.firstDance.penalty });
       if (local) w.firstDance = { ...w.firstDance, local };
       // Slideshow still to make (video not done, not an elopement) → couple folder + track in RAW Footage, once.
       const st = stateMap[w.vscoJobId] || {};
@@ -742,7 +742,7 @@ async function buildGalleryWorklist() {
         try {
           const couple = cleanCouple(w.couple);   // as booked in VSCO (gallery names can carry typos)
           await music.ensureCoupleFolder(couple);
-          if (local && !local.protected) w.firstDance.copied = await music.copyForSlideshow(w.vscoJobId, couple, local);
+          if (local && !local.protected && !local.otherVersion) w.firstDance.copied = await music.copyForSlideshow(w.vscoJobId, couple, local);
         } catch (e) { console.error(`slideshow song ${w.couple}:`, e.message); }
       }
     }
