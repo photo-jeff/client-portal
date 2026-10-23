@@ -726,6 +726,7 @@ async function buildGalleryWorklist() {
     const { songInfo } = await import('./shootproof/ops/song-lib.mjs');
     const music = await import('./shootproof/ops/music-lib.mjs');
     const { cleanCouple } = await import('./shootproof/ops/board-lib.mjs');
+    await music.rescanLocal().catch(e => console.error('music rescan:', e.message));   // new purchases show up on Refresh
     const fixes = music.overrides();   // songs Jeff gave directly (questionnaire blank / wrong)
     for (const w of q.worklist) {
       const raw = fixes[w.vscoJobId] || songMap[w.vscoJobId];
