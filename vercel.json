@@ -7,5 +7,31 @@
       "path": "/api/cron/purge-archived",
       "schedule": "0 3 * * *"
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/portal/:token([a-f0-9]{64})",
+      "destination": "https://jop-portal-mu.vercel.app/portal/:token"
+    },
+    {
+      "source": "/portal/:token([a-f0-9]{64})/:path*",
+      "destination": "https://jop-portal-mu.vercel.app/portal/:token/:path*"
+    },
+    {
+      "source": "/venue/:token([a-f0-9]{64})",
+      "destination": "https://jop-portal-mu.vercel.app/venue/:token"
+    },
+    {
+      "source": "/api/couple/:path*",
+      "destination": "https://jop-portal-mu.vercel.app/api/couple/:path*"
+    },
+    {
+      "source": "/meet/:path*",
+      "destination": "https://jop-portal-mu.vercel.app/meet/:path*"
+    },
+    {
+      "source": "/p/:path*",
+      "destination": "https://jop-portal-mu.vercel.app/p/:path*"
+    }
   ]
 }
