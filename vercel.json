@@ -22,6 +22,10 @@
       "destination": "https://jop-portal-mu.vercel.app/venue/:token"
     },
     {
+      "source": "/album/:token([a-f0-9]{64})",
+      "destination": "https://jop-portal-mu.vercel.app/album/:token"
+    },
+    {
       "source": "/api/couple/:path*",
       "destination": "https://jop-portal-mu.vercel.app/api/couple/:path*"
     },
